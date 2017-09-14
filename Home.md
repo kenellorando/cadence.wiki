@@ -1,3 +1,5 @@
+**WIP**
+
 # Cadence Radio Wiki
 Cadence is an online radio heavily inspired by 4chan/8ch's R/a/dio. The project is my first endeavour to practice a full-range of IT-skills. 
 
@@ -16,7 +18,7 @@ $ sudo apt-get install icecast2
 $ sudo apt-get install liquidsoap
 ```
 
-**Icecast Configuration**
+#### Icecast Configuration
 Icecast may prompt to set passwords immediately following installation, but they will need to be manually set again.
 ```
 $ sudo vim /etc/icecast2/icecast.xml
