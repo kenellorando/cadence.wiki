@@ -1,8 +1,7 @@
 **Official API Reference for a *Cadence Radio Version 5* server.**
 
-[https://github.com/kenellorando/cadence](https://github.com/kenellorando/cadence)
-
 - If you encounter errors in this document, please [submit an issue](https://github.com/kenellorando/cadence/issues) on the Cadence repository.
+- Any new API functions will be released in minor versions (`major.minor.patch`). In other words, the v5 API is backwards compatible.
 - ***All requests, responses, and messages shall be transmitted as raw body JSON.***
 
 
