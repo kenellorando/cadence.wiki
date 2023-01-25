@@ -1,0 +1,318 @@
+**Official API Reference for a Cadence Radio Version 5 server.**
+
+**Submitting Errata**
+- If you encounter errors in this document, please [submit an issue](https://github.com/kenellorando/cadence/issues) on the Cadence repository.
+
+**Compatibility**
+- Any new API functions will be released in minor versions (`major.minor.patch`). 
+- Future versions remain backwards compatible with past clients.
+
+**Usage**
+- Examples provide the demo site, `https://cadenceradio.com`, as a sample target. Remember to replace this as necessary.
+- All requests, responses, and messages shall be transmitted as raw body JSON.
+
+
+---
+
+# Search for Music
+
+`POST` `/api/search`
+
+Search the server's music library. Cadence searches by both "title" and "artist" metadata. Returns a **list** of results ordered by relevance.
+
+**Request**
+
+```json
+{ "Search": "zutomayo" }
+```
+
+****************Examples****************
+
+- curl
+    
+    ```bash
+    curl -XPOST \
+    	-H 'Content-Type: application/json' \
+    	-d '{ "Search": "zutomayo" }' \
+    	'https://cadenceradio.com/api/search'
+    ```
+    
+
+**Response**
+
+- 200 OK
+
+```json
+[
+	{
+		"ID": 1,
+		"Artist": "ZUTOMAYO",
+		"Title": "勘ぐれい (Hunch Gray)",
+		"Album": "ぐされ (Gusare)",
+		"Genre": "J-POP",
+		"Year": 2021
+	},
+	{
+		"ID": 2,
+		"Artist": "ZUTOMAYO",
+		"Title": "秒針を噛む (Bite the Second Hand)",
+		"Album": "潜潜話 (Hisohiso Banashi)",
+		"Genre": "Rock",
+		"Year": 2019
+	}
+]
+```
+
+- 400 Bad Request
+
+# Request a Song by ID
+
+`POST` `/api/request/id`
+
+Submit a request for a specific song to be played. Accepts only a song’s `ID`, which is an arbitrary label Cadence internally uses to track songs and is not an inherent attribute of the audio file itself. In practice, you should execute a search for an `ID` first.
+
+Alternatively, consider using `/api/request/bestmatch` to automatically request the number one search result immediately.
+
+**Request**
+
+```json
+{ "ID": "2" }
+```
+
+****************Examples****************
+
+- curl
+    
+    ```bash
+    curl -XPOST \
+    	-H 'Content-Type: application/json' \
+    	-d '{ "ID": "2" }' \
+    	'https://cadenceradio.com/api/request/id'
+    ```
+    
+
+**Response**
+
+- 202 Accepted
+- 400 Bad Request
+- 429 Too Many Requests
+    - Cadence’s request rate limiter found your request was submitted too soon after another one. This timeout is configurable by the radio administrator.
+
+# Request a Song by Best Match
+
+`POST` `/api/request/bestmatch`
+
+Executes a search, selects the number one result if available (which is the most relevant result to the search), and if a request for it. Basically, Cadence's equivalent to Google's "I'm Feeling Lucky".
+
+**Request**
+
+```json
+{ 
+	"Search": "zutomayo" 
+}
+```
+
+****************Examples****************
+
+- curl
+    
+    ```bash
+    curl -XPOST \
+    	-H 'Content-Type: application/json' \
+    	-d '{ "Search": "zutomayo" }' \
+    	'https://cadenceradio.com/api/request/bestmatch'
+    ```
+    
+
+**Response**
+
+- 202 Accepted
+- 400 Bad Request
+- 429 Too Many Requests
+    - Cadence’s request rate limiter found your request was submitted too soon after another one. This timeout is configurable by the radio administrator.
+
+# Get Now Playing Text Metadata
+
+`GET` `/api/nowplaying/metadata`
+
+Gets all text metadata on the song currently playing. If there are multiple audio files on the server which share the exact same title and artist, Cadence will return the first result only.
+
+This does not return album art. To fetch album art, use `/api/nowplaying/albumart`
+
+****************Examples****************
+
+- curl
+    
+    ```bash
+    curl -XGET \
+    	-H 'Content-Type: application/json' \
+    	'https://cadenceradio.com/api/nowplaying/metadata'
+    ```
+    
+
+**Response**
+
+- 200 OK
+
+```json
+{ 
+	"ID": "1", 
+	"Artist": "fripSide",
+	"Title": "only my railgun", 
+	"Album": "only my railgun - Single",
+	"Genre": "J-Pop", 
+	"Year": 2009
+}
+```
+
+- 404 Not Found
+    - No song is currently playing, or the song is not in Cadence's internal database.
+
+# Get Now Playing Album Art
+
+`GET` `/api/nowplaying/albumart`
+
+Gets the base64-encoded album art of the currently playing song.
+
+****************Examples****************
+
+- curl
+    
+    ```bash
+    curl -XGET \
+    	-H 'Content-Type: application/json' \
+    	'https://cadenceradio.com/api/nowplaying/albumart'
+    ```
+    
+
+**Response**
+
+- 200 OK
+
+```json
+{ 
+	"Picture": "(base64 encoding of album art)" 
+}
+```
+
+- 404 Not Found
+    - No song is currently playing, or the playing one does not have any artwork metadata.
+
+# Get Current Listener Count
+
+`GET` `/api/listeners`
+
+Returns an integer number of connected listeners.
+
+****************Examples****************
+
+- curl
+    
+    ```bash
+    curl -XGET \
+    	-H 'Content-Type: application/json' \
+    	'https://cadenceradio.com/api/listeners'
+    ```
+    
+
+**Response**
+
+- 200 OK
+
+```json
+{ 
+	"Listeners": 11 
+}
+```
+
+# Get Current Listen URL
+
+`GET` `/api/listenurl`
+
+Returns the direct audio listen URL. Useful for programmatically setting an audio source.
+
+****************Examples****************
+
+- curl
+    
+    ```bash
+    curl -XGET \
+    	-H 'Content-Type: application/json' \
+    	'https://cadenceradio.com/api/listenurl'
+    ```
+    
+
+**Response**
+
+- 200 OK
+
+```json
+{ 
+	"ListenURL": "stream.cadenceradio.com/cadence1" 
+}
+```
+
+# Get Current Server Version
+
+`GET` `/api/version`
+
+Returns the Cadence API Server version.
+
+****************Examples****************
+
+- curl
+    
+    ```bash
+    curl -XGET \
+    	-H 'Content-Type: application/json' \
+    	'https://cadenceradio.com/api/version'
+    ```
+    
+
+**Response**
+
+- 200 OK
+
+```json
+{ 
+	"Version": "5.0.4" 
+}
+```
+
+# Health Check / Heartbeat
+
+`GET` `/ready`
+
+Returns an OK response with no body. Use this endpoint to monitor Cadence API health.
+
+**Response**
+
+- 200 OK
+
+# Real-Time Radio Information Updates
+
+`GET` `/api/radiodata/sse`
+
+Clients that connect to this endpoint will receive server-pushed data as it changes live on the back-end. This eliminates the need for clients to poll for certain data that is likely to change during radio play.
+
+Various real-time data is communicated through this API. This event source monitors and notifies changes for `title`, `artist`, `listenurl`, and `listeners`.
+
+****************Example Request & Response****************
+
+- JavaScript
+    
+    ```jsx
+    let eventSource = new EventSource("/api/radiodata/sse");
+    eventSource.addEventListener("title", function(event) {
+        console.log(event.data);    // "only my railgun"
+    });
+    eventSource.addEventListener("artist", function(event) {
+        console.log(event.data);    // "fripSide"
+    });
+    eventSource.addEventListener("listenurl", function(event) {
+        console.log(event.data);    // "cadenceradio.com/cadence1"
+    });
+    eventSource.addEventListener("listeners", function(event) {
+        console.log(event.data);    // 14
+    });
+    ```
