@@ -2,7 +2,7 @@
 
 [https://github.com/kenellorando/cadence](https://github.com/kenellorando/cadence)
 
-- If you encounter errors in this document, please [[submit an issue](https://github.com/kenellorando/cadence/issues)](https://github.com/kenellorando/cadence/issues) on the Cadence repository.
+- If you encounter errors in this document, please [submit an issue](https://github.com/kenellorando/cadence/issues) on the Cadence repository.
 - ***All requests, responses, and messages shall be transmitted as raw body JSON.***
 
 
