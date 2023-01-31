@@ -1,16 +1,8 @@
 **Official API Reference for a Cadence Radio Version 5 server.**
 
-**Submitting Errata**
-- If you encounter errors in this document, please [submit an issue](https://github.com/kenellorando/cadence/issues) on the Cadence repository.
+Examples here target the demo deployment, `https://cadenceradio.com`. Remember to replace this as necessary. All requests, responses, and messages shall be transmitted as raw body JSON.
 
-**Compatibility**
-- Any new API functions will be released in minor versions (`major.minor.patch`). 
-- Future versions remain backwards compatible with past clients.
-
-**Usage**
-- Examples provide the demo site, `https://cadenceradio.com`, as a sample target. Remember to replace this as necessary.
-- All requests, responses, and messages shall be transmitted as raw body JSON.
-
+To report errata, [create an issue](https://github.com/kenellorando/cadence/issues) on the Cadence repository.
 
 ---
 
@@ -102,7 +94,7 @@ Alternatively, consider using `/api/request/bestmatch` to automatically request 
 
 `POST` `/api/request/bestmatch`
 
-Executes a search, selects the number one result if available (which is the most relevant result to the search), and if a request for it. Basically, Cadence's equivalent to Google's "I'm Feeling Lucky".
+Executes a search, selects the number one result if available (which is the most relevant result to the search), and executes a request for it. This is Cadence's equivalent to Google's "I'm Feeling Lucky".
 
 **Request**
 
