@@ -15,7 +15,9 @@ Search the server's music library. Cadence searches by both "title" and "artist"
 **Request**
 
 ```json
-{ "Search": "zutomayo" }
+{ 
+	"Search": "zutomayo" 
+}
 ```
 
 ****************Examples****************
@@ -68,7 +70,9 @@ Alternatively, consider using `/api/request/bestmatch` to automatically request 
 **Request**
 
 ```json
-{ "ID": "2" }
+{ 
+	"ID": "2" 
+}
 ```
 
 ****************Examples****************
