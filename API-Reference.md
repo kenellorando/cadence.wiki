@@ -275,6 +275,34 @@ Returns the Cadence API Server version.
 }
 ```
 
+
+# [v5.1+] Get Stream Bitrate
+
+`GET` `/api/bitrate`
+
+Returns the Cadence Icecast stream bitrate, as an integer representing kilobits per second.
+
+****************Examples****************
+
+- curl
+    
+    ```bash
+    curl -XGET \
+    	-H 'Content-Type: application/json' \
+    	'https://cadenceradio.com/api/bitrate'
+    ```
+    
+
+**Response**
+
+- 200 OK
+
+```json
+{ 
+	"Bitrate": "192" 
+}
+```
+
 # Health Check / Heartbeat
 
 `GET` `/ready`
