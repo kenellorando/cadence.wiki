@@ -276,7 +276,7 @@ Returns the Cadence API Server version.
 ```
 
 
-# [v5.1+] Get Stream Bitrate
+# Get Stream Bitrate [5.1+] 
 
 `GET` `/api/bitrate`
 
