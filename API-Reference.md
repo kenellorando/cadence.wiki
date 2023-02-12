@@ -191,8 +191,10 @@ Gets the base64-encoded album art of the currently playing song.
 }
 ```
 
+- 204 No Content
+    - The song playing does not have any artwork metadata.
 - 404 Not Found
-    - No song is currently playing, or the playing one does not have any artwork metadata.
+    - No song is currently playing.
 
 # Get Current Listener Count
 
