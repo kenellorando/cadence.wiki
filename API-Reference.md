@@ -340,7 +340,7 @@ Returns a list of up to the last ten songs played and what time they ended.
 ```
 
 
-# [Development Mode] Skip Track [5.1+] 
+# Skip Track [5.1+] 
 
 `GET` `/api/dev/skip`
 
