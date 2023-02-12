@@ -303,6 +303,38 @@ Returns the Cadence Icecast stream bitrate, as an integer representing kilobits 
 }
 ```
 
+# Get History [5.1+] 
+
+`GET` `/api/history`
+
+Returns a list of up to the last ten songs played and what time they ended.
+
+****************Examples****************
+
+- curl
+    
+    ```bash
+    curl -XGET \
+    	-H 'Content-Type: application/json' \
+    	'https://cadenceradio.com/api/history'
+    ```
+    
+
+**Response**
+
+- 200 OK
+
+```json
+[
+    { 
+        "Title": "秒針を噛む",
+        "Artist":"ZUTOMAYO",
+        "Ended":"2023-02-12T03:56:22.439068122Z"
+    },
+    ... // returns up to the latest ten items played
+]
+```
+
 # Health Check / Heartbeat
 
 `GET` `/ready`
