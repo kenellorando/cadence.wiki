@@ -371,4 +371,9 @@ Various real-time data is communicated through this API. This event source monit
     eventSource.addEventListener("listeners", function(event) {
         console.log(event.data);    // 14
     });
-    ```
+
+    // 5.1+
+    eventSource.addEventListener("history", function() {
+        // no data returned, only signals that a song change was detected
+    });
+```
