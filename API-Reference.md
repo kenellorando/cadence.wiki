@@ -326,14 +326,43 @@ Returns a list of up to the last ten songs played and what time they ended.
 
 ```json
 [
-    { 
-        "Title": "秒針を噛む",
+    {
+        "Title":"秒針を噛む",
         "Artist":"ZUTOMAYO",
-        "Ended":"2023-02-12T03:56:22.439068122Z"
+        "Ended":"2023-02-12T06:21:48.193544277Z"
     },
-    ... // returns up to the latest ten items played
+    {
+        "Title":"Out of Control",
+        "Artist":"Nothing's Carved In Stone",
+        "Ended":"2023-02-12T06:26:25.936953218Z"
+    }...
 ]
 ```
+
+
+# [Development Mode] Skip Track [5.1+] 
+
+`GET` `/api/dev/skip`
+
+Skip the currently playing track.
+
+Requires `CSERVER_DEVMODE` set to `1`.
+
+****************Examples****************
+
+- curl
+    
+    ```bash
+    curl -XGET \
+    	-H 'Content-Type: application/json' \
+    	'https://cadenceradio.com/api/dev/skip'
+    ```
+    
+
+**Response**
+
+- 200 OK
+
 
 # Health Check / Heartbeat
 
