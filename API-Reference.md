@@ -229,6 +229,8 @@ Returns an integer number of connected listeners.
 
 Returns the direct audio listen URL. Useful for programmatically setting an audio source.
 
+Note that the return does not contain a protocol. Your client should decide to prepend `http://` or `https://`.
+
 ****************Examples****************
 
 - curl
@@ -273,7 +275,7 @@ Returns the Cadence API Server version.
 
 ```json
 { 
-	"Version": "5.0.4" 
+	"Version": "5.1.0" 
 }
 ```
 
@@ -282,7 +284,7 @@ Returns the Cadence API Server version.
 
 `GET` `/api/bitrate`
 
-Returns the Cadence Icecast stream bitrate, as an integer representing kilobits per second.
+Returns the Cadence Icecast stream bitrate as an integer representing kilobits per second.
 
 ****************Examples****************
 
@@ -348,7 +350,7 @@ Returns a list of up to the last ten songs played and what time they ended.
 
 Skip the currently playing track.
 
-Requires `CSERVER_DEVMODE` set to `1`.
+Requires `CSERVER_DEVMODE` in `cadence.env` set to `1`.
 
 ****************Examples****************
 
@@ -397,7 +399,7 @@ Various real-time data is communicated through this API. This event source monit
         console.log(event.data);    // "fripSide"
     });
     eventSource.addEventListener("listenurl", function(event) {
-        console.log(event.data);    // "cadenceradio.com/cadence1"
+        console.log(event.data);    // "stream.cadenceradio.com/cadence1"
     });
     eventSource.addEventListener("listeners", function(event) {
         console.log(event.data);    // 14
@@ -407,4 +409,4 @@ Various real-time data is communicated through this API. This event source monit
     eventSource.addEventListener("history", function() {
         // no data returned, only signals that a song change was detected
     });
-```
+    ```
