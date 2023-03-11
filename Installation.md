@@ -1,11 +1,11 @@
-## Method 1: `./install.sh`
+# Method 1: `./install.sh`
 The simplest, fastest method to install Cadence is to use the `./install.sh` script. All regular users are advised to install this way. The script will convert example configuration files to live ones, prompt you for necessary variables, and modify the configs accordingly.
 
 
-### Requirements
+## Requirements
 You must have [Docker](https://docs.docker.com/engine/install/) and [Docker Compose](https://docs.docker.com/compose/install/) installed.
 
-### Installation
+## Installation
 Simply run the script:
 ```
 ./install.sh
@@ -21,13 +21,13 @@ The script will launch an interactive series of prompts that will ask you for co
 
 After you initially install, you may simply run `docker compose up` without needing to use the script again. You may run `./install.sh` at any time again to reconfigure.
 
-## Method 2: Manual Installation
+# Method 2: Manual Installation
 If you don't want to use the script or are unable to use it, you can still manually execute the same steps that the script performs.
 
-### Requirements
+## Requirements
 1. You must have [Docker](https://docs.docker.com/engine/install/) and [Docker Compose](https://docs.docker.com/compose/install/) installed.
 
-### Installation
+## Installation
 1. You must first create a copy of every file in the `config/` directory, removing the `.example` extension from each file.
 2. Edit `config/cadence.env`
    1. Change all instances of `CADENCE_PASS_EXAMPLE` to a new password.
@@ -45,5 +45,5 @@ If you don't want to use the script or are unable to use it, you can still manua
    1. For advanced users deploying Cadence to a server with DNS, Cadence ships with a reverse proxy that can forward requests based on domain-name to backend services. Simply configure the `server_name` values with your domain names. The stream server domain should match the value you set in step 2.
 7. `docker compose up`
 
-## Method 3: Kubernetes
-It is possible to deploy Cadence to a Kubernetes cluster, without using Docker Compose at all. Manifests that do most of the heavy lifting are available in [cadence-k8s](https://github.com/kenellorando/cadence-k8s).
+# Method 3: Kubernetes
+It is possible to deploy the entire Cadence Radio Stack to a Kubernetes cluster, without using Docker Compose at all. Manifests that do most of the heavy lifting are available in [cadence-k8s](https://github.com/kenellorando/cadence-k8s).
