@@ -1,8 +1,8 @@
-**Official API Reference for a Cadence Radio Version 5 server.**
+> Official API Reference for a Cadence Stack API, version `5.x`.
 
-Examples here target the demo deployment, `https://cadenceradio.com`. Remember to replace this as necessary. All requests, responses, and messages shall be transmitted as raw body JSON.
-
-To report errata, [create an issue](https://github.com/kenellorando/cadence/issues) on the Cadence repository.
+- Examples here target the demo deployment, `https://cadenceradio.com`. Remember to replace this as necessary with your server's IP or your DNS.
+- All requests, responses, and messages shall be transmitted as raw body JSON.
+- To report errata, [create an issue](https://github.com/kenellorando/cadence/issues) on the Cadence repository.
 
 ---
 
