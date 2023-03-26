@@ -5,7 +5,7 @@
 # Workflow
 
 ## Branches
-The default branch is `master`. 
+The default stable branch is `master`.
 
 - New releases are cut from the `master` branch.
 - New development branches should checkout from from master.
@@ -17,7 +17,7 @@ Cadence releases are tagged and named using a `v` plus `major.minor.patch` conve
 - `minor` is a new feature, or any significantly large modification.
 - `patch` is a trivial (not unimportant) change or small bug fix.
 
-Pre-releases are named more arbitrarily, using the expected version with a `-prototype` label appended, e.g. `v5.2.0-prototype`. Multiple pre-releases of the same version append incrementing letters, such as `v5.2.0-prototype.b` or `v5.2.0-prototype.c`.
+Pre-releases append a `-prototype` label to the expected version, e.g. `v5.2.0-prototype`. More rarely, multiple pre-releases of the same version append incrementing letters, such as `v5.2.0-prototype.b` or `v5.2.0-prototype.c`.
 
 # Developing
 
