@@ -6,7 +6,9 @@ To report errata, [create an issue](https://github.com/kenellorando/cadence/issu
 
 ---
 
-# Search for Music
+# Radio Features API
+
+## Search for Music
 
 `POST` `/api/search`
 
@@ -59,7 +61,7 @@ Search the server's music library. Cadence searches by both "title" and "artist"
 
 - 400 Bad Request
 
-# Request a Song by ID
+## Request a Song by ID
 
 `POST` `/api/request/id`
 
@@ -94,7 +96,7 @@ Alternatively, consider using `/api/request/bestmatch` to automatically request 
 - 429 Too Many Requests
     - Cadence’s request rate limiter found your request was submitted too soon after another one. This timeout is configurable by the radio administrator.
 
-# Request a Song by Best Match
+## Request a Song by Best Match
 
 `POST` `/api/request/bestmatch`
 
@@ -127,7 +129,7 @@ Executes a search, selects the number one result if available (which is the most
 - 429 Too Many Requests
     - Cadence’s request rate limiter found your request was submitted too soon after another one. This timeout is configurable by the radio administrator.
 
-# Get Now Playing Text Metadata
+## Get Now Playing Text Metadata
 
 `GET` `/api/nowplaying/metadata`
 
@@ -164,7 +166,7 @@ This does not return album art. To fetch album art, use `/api/nowplaying/albumar
 - 404 Not Found
     - No song is currently playing, or the song is not in Cadence's internal database.
 
-# Get Now Playing Album Art
+## Get Now Playing Album Art
 
 `GET` `/api/nowplaying/albumart`
 
@@ -196,7 +198,7 @@ Gets the base64-encoded album art of the currently playing song.
 - 404 Not Found
     - No song is currently playing.
 
-# Get Current Listener Count
+## Get Current Listener Count
 
 `GET` `/api/listeners`
 
@@ -223,7 +225,7 @@ Returns an integer number of connected listeners.
 }
 ```
 
-# Get Current Listen URL
+## Get Current Listen URL
 
 `GET` `/api/listenurl`
 
@@ -252,7 +254,7 @@ Note that the return does not contain a protocol. Your client should decide to p
 }
 ```
 
-# Get Current Server Version
+## Get Current Server Version
 
 `GET` `/api/version`
 
@@ -280,7 +282,7 @@ Returns the Cadence API Server version.
 ```
 
 
-# Get Stream Bitrate [5.1+] 
+## Get Stream Bitrate [5.1+] 
 
 `GET` `/api/bitrate`
 
@@ -307,11 +309,13 @@ Returns the Cadence Icecast stream bitrate as an integer representing kilobits p
 }
 ```
 
-# Get History [5.1+] 
+## Get History [5.1+] 
 
 `GET` `/api/history`
 
-Returns a list of up to the last ten songs played and what time they ended.
+Returns a list of up to the **last ten songs** played and what time they ended.
+
+Note that if the same song repeats, it will not enter as multiple entries.
 
 ****************Examples****************
 
@@ -334,51 +338,11 @@ Returns a list of up to the last ten songs played and what time they ended.
         "Title":"秒針を噛む",
         "Artist":"ZUTOMAYO",
         "Ended":"2023-02-12T06:21:48.193544277Z"
-    },
-    {
-        "Title":"Out of Control",
-        "Artist":"Nothing's Carved In Stone",
-        "Ended":"2023-02-12T06:26:25.936953218Z"
-    }...
+    }
 ]
 ```
 
-
-# Skip Track [5.1+] 
-
-`GET` `/api/dev/skip`
-
-Skip the currently playing track.
-
-Requires `CSERVER_DEVMODE` in `cadence.env` set to `1`.
-
-****************Examples****************
-
-- curl
-    
-    ```bash
-    curl -XGET \
-    	-H 'Content-Type: application/json' \
-    	'https://cadenceradio.com/api/dev/skip'
-    ```
-    
-
-**Response**
-
-- 200 OK
-
-
-# Health Check / Heartbeat
-
-`GET` `/ready`
-
-Returns an OK response with no body. Use this endpoint to monitor Cadence API health.
-
-**Response**
-
-- 200 OK
-
-# Real-Time Radio Information Updates
+# SSE: Real-Time Radio Information Updates
 
 `GET` `/api/radiodata/sse`
 
@@ -410,3 +374,41 @@ Various real-time data is communicated through this API. This event source monit
         // no data returned, only signals that a song change was detected
     });
     ```
+
+
+# Server Administrator Utilities
+
+## Health Check / Heartbeat
+
+`GET` `/ready`
+
+Returns an OK response with no body. Use this endpoint to monitor Cadence API health.
+
+**Response**
+
+- 200 OK
+
+# Development API
+
+Requires `CSERVER_DEVMODE` in `cadence.env` set to `1`.
+
+## Skip Track [5.1+]
+
+`GET` `/api/dev/skip`
+
+Skip the currently playing track.
+
+****************Examples****************
+
+- curl
+    
+    ```bash
+    curl -XGET \
+    	-H 'Content-Type: application/json' \
+    	'https://cadenceradio.com/api/dev/skip'
+    ```
+    
+
+**Response**
+
+- 200 OK
