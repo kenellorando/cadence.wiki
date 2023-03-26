@@ -6,6 +6,6 @@
   </picture>
 </p>
 
-Welcome to Cadence's GitHub Wiki. 
+Welcome to Cadence's GitHub Wiki. _Cadence_ is named after the maintainer's favorite word, meaning "rhythm".
 
 _**Please check the right-hand sidebar for navigation.**_
