@@ -6,6 +6,6 @@
   </picture>
 </p>
 
-Welcome to Cadence's GitHub Wiki. _Cadence_ is one of [@kenellorando](https://github.com/kenellorando)'s favorite words, meaning "rhythm".
+Welcome to Cadence's GitHub Wiki. _Cadence_ is one of **[@kenellorando](https://github.com/kenellorando)**'s favorite words, meaning "rhythm".
 
 _**Please check the right-hand sidebar for navigation.**_
