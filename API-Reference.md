@@ -342,7 +342,7 @@ Note that if the same song repeats, it will not enter as multiple entries.
 ]
 ```
 
-# SSE: Real-Time Radio Information Updates
+# Real-Time Radio Information Updates
 
 `GET` `/api/radiodata/sse`
 
@@ -350,7 +350,7 @@ Clients that connect to this endpoint will receive server-pushed data as it chan
 
 Various real-time data is communicated through this API. This event source monitors and notifies changes for `title`, `artist`, `listenurl`, and `listeners`.
 
-****************Example Request & Response****************
+****************Comprehensive SSE Requests & Responses****************
 
 - JavaScript
     
