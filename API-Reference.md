@@ -6,7 +6,7 @@
 
 ---
 
-# Radio Features API
+# Radio Features
 
 ## Search for Music
 
