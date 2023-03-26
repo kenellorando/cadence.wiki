@@ -6,9 +6,13 @@
 ## Workflow
 
 
-## Branches
-The default branch is `master`.
-### Releases
+### Branches
+The default branch is `master`. 
+
+- New releases are cut from the `master` branch.
+- New development branches should checkout from from master.
+
+### Versioning
 Cadence releases are tagged and named using the `major.minor.patch` convention, e.g `5.3.1`. 
 
 - `major` is a change which breaks any API defined in the [API Reference](https://github.com/kenellorando/cadence/wiki/API-Reference).
@@ -32,15 +36,15 @@ Cadence provides an optionally-enabled API with special administrative controls 
 
 To enable developer mode, edit `config/cadence.env`. Set `CSERVER_DEVMODE` to `1` (enabled).
 
-# Code Style Guidelines
+## Code Style Guidelines
 
-## Required
+### Required
 
 - Indentation: 4-width tabs.
 - Line Endings: Unix-style `LF`.
 - File Endings: End all files with an empty newline.
 
-## Recommended
+### Recommended
 - Internal variables and function names: `camelCase`.
 - Exported variables and function names: `PascalCase`.
 - Constant variables and system environment variables: `SNAKE_CASE`.
