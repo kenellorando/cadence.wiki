@@ -389,9 +389,11 @@ Returns an OK response with no body. Use this endpoint to monitor Cadence API he
 
 - 200 OK
 
-# Development API
+# Development Mode
 
-Requires `CSERVER_DEVMODE` in `cadence.env` set to `1`.
+This section requires provides optionally-enabled API endpoints that provide extra utility that may be helpful for developers testing their radio station.
+
+To enable this mode, set `CSERVER_DEVMODE` in `cadence.env` set to `1`. Don't run a production server with this enabled.
 
 ## Skip Track [5.1+]
 
