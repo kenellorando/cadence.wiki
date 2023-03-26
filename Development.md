@@ -13,13 +13,13 @@ The default branch is `master`.
 - New development branches should checkout from from master.
 
 ### Versioning
-Cadence releases are tagged and named using the `major.minor.patch` convention, e.g `5.3.1`. 
+Cadence releases are tagged and named using a `v` plus `major.minor.patch` convention, e.g. `v5.3.1`. 
 
 - `major` is a change which breaks any API defined in the [API Reference](https://github.com/kenellorando/cadence/wiki/API-Reference).
 - `minor` is a new feature, or any significantly large modification.
 - `patch` is a trivial (not unimportant) change or small bug fix.
 
-
+Pre-releases are named more arbitrarily, using the expected version with a `-prototype` label appended, e.g. `v5.2.0-prototype`. Multiple pre-releases of the same version append incrementing letters, such as `v5.2.0-prototype.b` or `v5.2.0-prototype.c`.
 
 
 ## Rebuilding the Stack As-Is
