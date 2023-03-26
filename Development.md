@@ -1,18 +1,16 @@
 > This page describes the methods and guidelines developers should follow while working with the Cadence codebase.
 
-# Contributing
 **Please check-in with maintainers ([open a new issue](https://github.com/kenellorando/cadence/issues) or comment on an existing one) about your intentions before starting development.**
 
-## Workflow
+# Workflow
 
-
-### Branches
+## Branches
 The default branch is `master`. 
 
 - New releases are cut from the `master` branch.
 - New development branches should checkout from from master.
 
-### Versioning
+## Versioning
 Cadence releases are tagged and named using a `v` plus `major.minor.patch` convention, e.g. `v5.3.1`. 
 
 - `major` is a change which breaks any API defined in the [API Reference](https://github.com/kenellorando/cadence/wiki/API-Reference).
@@ -21,6 +19,7 @@ Cadence releases are tagged and named using a `v` plus `major.minor.patch` conve
 
 Pre-releases are named more arbitrarily, using the expected version with a `-prototype` label appended, e.g. `v5.2.0-prototype`. Multiple pre-releases of the same version append incrementing letters, such as `v5.2.0-prototype.b` or `v5.2.0-prototype.c`.
 
+# Developing
 
 ## Rebuilding the Stack As-Is
 If you changed code or updated a container image, append the `--build` flag to rebuild exactly what you have.
