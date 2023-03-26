@@ -3,6 +3,21 @@
 # Contributing
 **Please check-in with maintainers ([open a new issue](https://github.com/kenellorando/cadence/issues) or comment on an existing one) about your intentions before starting development.**
 
+## Workflow
+
+
+## Branches
+The default branch is `master`.
+### Releases
+Cadence releases are tagged and named using the `major.minor.patch` convention, e.g `5.3.1`. 
+
+- `major` is a change which breaks any API defined in the [API Reference](https://github.com/kenellorando/cadence/wiki/API-Reference).
+- `minor` is a new feature, or any significantly large modification.
+- `patch` is a trivial (not unimportant) change or small bug fix.
+
+
+
+
 ## Rebuilding the Stack As-Is
 If you changed code or updated a container image, append the `--build` flag to rebuild exactly what you have.
 ```bash
