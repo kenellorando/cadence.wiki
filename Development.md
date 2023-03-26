@@ -1,15 +1,15 @@
 > This page describes the methods and guidelines developers should follow while working with the Cadence codebase.
 
-## Contributing
+# Contributing
 **Please check-in with maintainers ([open a new issue](https://github.com/kenellorando/cadence/issues) or comment on an existing one) about your intentions before starting development.**
 
-### Rebuilding the Stack As-Is
+## Rebuilding the Stack As-Is
 If you changed code or updated a container image, append the `--build` flag to rebuild exactly what you have.
 ```bash
 $ docker compose down; docker compose up --build
 ```
 
-### Using the Developer API
+## Using the Developer API
 Cadence provides an optionally-enabled API with special administrative controls that may be useful for testing.
 
 - Check the [API Reference](https://github.com/kenellorando/cadence/wiki/API-Reference) for API endpoints labeled `[DEVMODE]`.
@@ -17,15 +17,15 @@ Cadence provides an optionally-enabled API with special administrative controls 
 
 To enable developer mode, edit `config/cadence.env`. Set `CSERVER_DEVMODE` to `1` (enabled).
 
-## Code Style Guidelines
+# Code Style Guidelines
 
-### Required
+## Required
 
 - Indentation: 4-width tabs.
 - Line Endings: Unix-style `LF`.
 - File Endings: End all files with an empty newline.
 
-### Recommended
+## Recommended
 - Internal variables and function names: `camelCase`.
 - Exported variables and function names: `PascalCase`.
 - Constant variables and system environment variables: `SNAKE_CASE`.
