@@ -342,8 +342,9 @@ Note that if the same song repeats, it will not enter as multiple entries.
 ]
 ```
 
-# Real-Time Radio Information Updates
+# Server-Sent Events (SSE)
 
+## Real-Time Radio Information
 `GET` `/api/radiodata/sse`
 
 Clients that connect to this endpoint will receive server-pushed data as it changes live on the back-end. This eliminates the need for clients to poll for certain data that is likely to change during radio play.
