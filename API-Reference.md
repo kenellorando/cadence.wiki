@@ -351,26 +351,39 @@ Clients that connect to this endpoint will receive server-pushed data as it chan
 
 Various real-time data is communicated through this API. This event source monitors and notifies changes for `title`, `artist`, `listenurl`, and `listeners`.
 
-****************Comprehensive SSE Requests & Responses****************
-
 - JavaScript
-    
+    ### Creating an EventSource
     ```jsx
     let eventSource = new EventSource("/api/radiodata/sse");
+    ```
+    ### `title`
+    ```jsx
     eventSource.addEventListener("title", function(event) {
         console.log(event.data);    // "only my railgun"
     });
+    ```
+    ### `artist`
+    ```jsx
     eventSource.addEventListener("artist", function(event) {
         console.log(event.data);    // "fripSide"
     });
+    ```
+    ### `listenurl`
+    ```jsx
     eventSource.addEventListener("listenurl", function(event) {
         console.log(event.data);    // "stream.cadenceradio.com/cadence1"
     });
+    ```
+    ### `listeners`
+    ```jsx
     eventSource.addEventListener("listeners", function(event) {
         console.log(event.data);    // 14
     });
+    ```
+    ### `history` [5.1+]
+    This does not return any data, but its event being triggered is a signal that a song change was detected. This is a more concise and accurate way to detect song changes versus looking at differences in `title` and `artist`.
 
-    // 5.1+
+    ```jsx
     eventSource.addEventListener("history", function() {
         // no data returned, only signals that a song change was detected
     });
