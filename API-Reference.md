@@ -315,7 +315,7 @@ Returns the Cadence Icecast stream bitrate as an integer representing kilobits p
 
 Returns a list of up to the **last ten songs** played and what time they ended.
 
-Note that if the same song repeats, it will not enter as multiple entries.
+Note that if the same song repeats each play will not appear as an individual entry. For example, if the same song plays twice in a row, it will only appear in history once.
 
 ****************Examples****************
 
