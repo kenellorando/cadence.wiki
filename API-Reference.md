@@ -1,6 +1,6 @@
-> This page serves as the official API Reference for a Cadence `5.x` API.
+**This page is the official API Reference for a Cadence `5.x` API.**
 
-- Examples here target the demo deployment, `https://cadenceradio.com`. Remember to replace this as necessary with your server's IP or your DNS.
+- Examples on this page target the demo deployment, `https://cadenceradio.com`. Remember to replace this as necessary with your server's IP address or your DNS.
 - All requests, responses, and messages shall be transmitted as raw body JSON.
 - To report errata, [create an issue](https://github.com/kenellorando/cadence/issues) on the Cadence repository.
 
@@ -12,7 +12,9 @@
 
 `POST` `/api/search`
 
-Search the server's music library. Cadence searches by both "title" and "artist" metadata. Returns a **list** of results ordered by relevance.
+Search the server's music library. 
+
+Cadence searches by both "title" and "artist" metadata. Returns a **list** of results ordered by relevance.
 
 **Request**
 
@@ -65,7 +67,9 @@ Search the server's music library. Cadence searches by both "title" and "artist"
 
 `POST` `/api/request/id`
 
-Submit a request for a specific song to be played. Accepts only a song’s `ID`, which is an arbitrary label Cadence internally uses to track songs and is not an inherent attribute of the audio file itself. In practice, you should execute a search for an `ID` first.
+Submit a request for a specific song to be played.
+
+This accepts a song’s `ID`. `ID` is an arbitrary label Cadence internally applies to track songs and is not an inherent attribute of the audio file itself. In practice, you should execute a search for an `ID` first.
 
 Alternatively, consider using `/api/request/bestmatch` to automatically request the number one search result immediately.
 
@@ -100,7 +104,11 @@ Alternatively, consider using `/api/request/bestmatch` to automatically request 
 
 `POST` `/api/request/bestmatch`
 
-Executes a search, selects the number one result if available (which is the most relevant result to the search), and executes a request for it. This is Cadence's equivalent to Google's "I'm Feeling Lucky".
+Executes a search, selects the number one result if available (i.e. the most relevant result to the search), and executes a request for it. 
+
+This is Cadence's equivalent to Google's "I'm Feeling Lucky".
+
+Alternatively, to submit requests for specific songs, use `/api/search` to discover a song ID then `/api/request/id` to submit a request for it.
 
 **Request**
 
@@ -133,9 +141,11 @@ Executes a search, selects the number one result if available (which is the most
 
 `GET` `/api/nowplaying/metadata`
 
-Gets all text metadata on the song currently playing. If there are multiple audio files on the server which share the exact same title and artist, Cadence will return the first result only.
+Gets all text metadata (title, artist, album, genre, year) on the song currently playing.
 
-This does not return album art. To fetch album art, use `/api/nowplaying/albumart`
+If there are multiple audio files on the server which share the exact same title and artist, Cadence will return the first result only.
+
+Note that this does not return album art. To fetch album art, use `/api/nowplaying/albumart`
 
 ****************Examples****************
 
@@ -172,6 +182,8 @@ This does not return album art. To fetch album art, use `/api/nowplaying/albumar
 
 Gets the base64-encoded album art of the currently playing song.
 
+[5.4.2+] As of version 5.4.2, Cadence hard rate-limits each client IP to a maximum of 16 requests to this API *per song*. Since album art data size is relatively large, this limit is meant to put some reasonable maximum cap on data transfer. This count resets to 0 for all clients when the song changes. If a client, for whatever reason, makes more than 16 requests to this API over the duration of one song, Cadence will respond with a `304 Not Modified` status until the song changes. (See https://github.com/kenellorando/cadence/pull/249)
+
 ****************Examples****************
 
 - curl
@@ -195,6 +207,8 @@ Gets the base64-encoded album art of the currently playing song.
 
 - 204 No Content
     - The song playing does not have any artwork metadata.
+- 304 Not Modified [5.4.2+]
+    - The client has requested album art more than 16 times during the duration of the same song, Cadence will stop re-transmitting new data until the song changes.
 - 404 Not Found
     - No song is currently playing.
 
@@ -229,9 +243,11 @@ Returns an integer number of connected listeners.
 
 `GET` `/api/listenurl`
 
-Returns the direct audio listen URL. Useful for programmatically setting an audio source.
+Returns the direct audio listen URL. 
 
-Note that the return does not contain a protocol. Your client should decide to prepend `http://` or `https://`.
+This is useful for programmatically setting an audio source.
+
+Note that the return URL does not contain a protocol. You should decide whether to prepend `http://` or `https://`, depending on your setup.
 
 ****************Examples****************
 
@@ -313,7 +329,7 @@ Returns the Cadence Icecast stream bitrate as an integer representing kilobits p
 
 `GET` `/api/history`
 
-Returns a list of up to the **last ten songs** played and what time they ended.
+Returns a list of up to the **last ten songs** played and their ending times.
 
 Note that if the same song repeats each play will not appear as an individual entry. For example, if the same song plays twice in a row, it will only appear in history once.
 
@@ -347,9 +363,7 @@ Note that if the same song repeats each play will not appear as an individual en
 ## Real-Time Radio Information
 `GET` `/api/radiodata/sse`
 
-Clients that connect to this endpoint will receive server-pushed data as it changes live on the back-end. This eliminates the need for clients to poll for certain data that is likely to change during radio play.
-
-Various real-time data is communicated through this API. This event source monitors and notifies changes for `title`, `artist`, `listenurl`, and `listeners`.
+Clients that connect to this endpoint will receive server-pushed data as it changes live on the back-end. This eliminates the need for clients to poll for certain data that is likely to change during radio play. This event source monitors and notifies real-time changes.
 
 - JavaScript
     ### Creating an EventSource
@@ -381,7 +395,9 @@ Various real-time data is communicated through this API. This event source monit
     });
     ```
     ### `history` [5.1+]
-    This does not return any data, but its event being triggered is a signal that a song change was detected. This is a more concise and accurate way to detect song changes versus looking at differences in `title` and `artist`.
+    `history` does not return data, but its triggering serves as signal that a song change was detected. This is a more concise and accurate way to detect for song changes versus checking for differences in `title` and `artist` client-side. 
+
+    After detecting a change using `history`, it is a good idea to run `/api/history` to refresh play history, check `/api/nowplaying/albumart` to fetch new art, and possibly check `/api/nowplaying/metadata` to fetch now playing data (if not already received by the `title` and `artist` SSE endpoints.
 
     ```jsx
     eventSource.addEventListener("history", function() {
