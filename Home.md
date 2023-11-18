@@ -6,7 +6,9 @@
   </picture>
 </p>
 
-Welcome to Cadence's GitHub Wiki. _Cadence_ is **[@kenellorando](https://github.com/kenellorando)**'s favorite word, meaning "rhythm".
+Welcome to Cadence's GitHub Wiki. _Cadence_ is my ([@kenellorando](https://github.com/kenellorando)) favorite word, meaning "rhythm".
+
+I originally started building this in 2017 when I was a college student just trying to set up a web radio out of my dorm room. Cadence as you see it today is the culmination of years of repeated installations of radio components, piecemeal development of things I thought would be useful, and running different deployments of https://cadenceradio.com.
 
 ***
 
