@@ -54,9 +54,9 @@ The Cadence frontend will infer the stream URL protocol (`http`, `https`) based 
 
 If you answer anything other than `y` or `Y`, setup will skip reverse proxy installation.
 
-### Post Installation Running
+### Post-Installation
 
-After you initially install, you may simply run `docker compose up` without needing to use the script again. You may run `./install.sh` at any time again to reconfigure.
+After you initially run the script, your configuration settings will be saved to local files and you may simply run `docker compose up` to start the stack without needing to use the script again. Of course, you may run `./install.sh` at any time again to reconfigure.
 
 ---
 
