@@ -1,10 +1,7 @@
 **This page describes various methods for installing and deploying a Cadence Radio `5.x` stack.**
 
-# Method 1: Scripted Install [Recommended]
-The recommended way to install Cadence is to use the `./install.sh` script. All regular users are advised to install this way because it simplifies and semi-automates the configuration process.
-
-It converts the `.example` configuration files and Docker Compose file into live ones, prompts you for necessary variables, and modifies everything accordingly.
-
+# Method 1 (Recommended): Installation Script
+The recommended way to install Cadence is to use the `./install.sh` script. All regular users are advised to install this way because it simplifies and semi-automates the configuration process. It converts the `.example` configuration files and Docker Compose file into live ones, prompts you for necessary variables, and modifies everything accordingly.
 
 ## Requirements
 You must have [Docker](https://docs.docker.com/engine/install/) and [Docker Compose](https://docs.docker.com/compose/install/) installed.
@@ -61,13 +58,16 @@ If you answer anything other than `y` or `Y`, setup will skip reverse proxy inst
 
 After you initially install, you may simply run `docker compose up` without needing to use the script again. You may run `./install.sh` at any time again to reconfigure.
 
+---
+
 # Method 2: Manual Installation
-If you don't want to use the script or are unable to use it, you can still manually execute the same steps that the script performs.
+
+If you don't want to use the script or are unable to use it, you can still manually execute the same steps that the script performs using the steps below.
 
 ## Requirements
 1. You must have [Docker](https://docs.docker.com/engine/install/) and [Docker Compose](https://docs.docker.com/compose/install/) installed.
 
-## Installation
+## Manual Installation Steps
 1. You must first create a copy of every file in the `config/` directory, removing the `.example` extension from each file.
 2. Edit `config/cadence.env`
    1. Change all instances of `CADENCE_PASS_EXAMPLE` to a new password.
@@ -83,7 +83,4 @@ If you don't want to use the script or are unable to use it, you can still manua
    1. If you changed `CADENCE_PATH_EXAMPLE` in step 2, change any instances of the `Volumes` defined, replacing `/music:/music` with `/YOURDIR:/YOURDIR`.
 6. (_Optional_) Edit `config/nginx.conf`
    1. For advanced users deploying Cadence to a server with DNS, Cadence ships with a reverse proxy that can forward requests based on domain-name to backend services. Simply configure the `server_name` values with your domain names. The stream server domain should match the value you set in step 2.
-7. `docker compose up`
-
-# Method 3: Kubernetes
-It is possible to deploy the entire Cadence Radio Stack to a Kubernetes cluster, without using Docker Compose at all. Manifests that do most of the heavy lifting are available in [cadence-k8s](https://github.com/kenellorando/cadence-k8s).
+7. Run `docker compose up` (or `docker compose --profile nginx up` to start the stack with a reverse proxy).
