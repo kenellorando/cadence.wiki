@@ -1,5 +1,4 @@
-This page stores observed errors and potential fixes for them. Try searching this page for relevant keywords.
-
+This page stores observed errors and known/potential fixes for them. If you encounter an issue with your Cadence stack, try searching this page for relevant keywords. If you need any help at all, feel free to open a new issue.
 
 ---
 
