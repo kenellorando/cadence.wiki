@@ -9,21 +9,53 @@ It converts the `.example` configuration files and Docker Compose file into live
 ## Requirements
 You must have [Docker](https://docs.docker.com/engine/install/) and [Docker Compose](https://docs.docker.com/compose/install/) installed.
 
-## Installation
+## Running the Script
 Simply give execute permissions to the script and run:
 ```
 chmod +x install.sh
 ./install.sh
 ```
 
-### Interactive Prompt Guide
 The script will launch an interactive series of prompts that will ask you for configuration data. The Cadence stack will automatically launch after the last prompt is provided.
 
-1. `Music Directory Target` -- The absolute path (meaning the full path starting with a `/`) of an accessible directory containing audio files such as `.mp3` or `.flac`. For simplicity, I typically create a directory at the root of the system called `/music`, store my music files in there, and provide the value `/music`.
-2. `Stream Host Address` -- The stream host address of Cadence Icecast. You can think of this value as the address that the audio *stream* services will be hosted on. It is different from the *web* address. To help illustrate what this means, here is an example: I own the cadenceradio.com domain. The demo site cadenceradio.com hosts the UI service, but I've also set up a subdomain stream.cadenceradio.com to host the audio service. Therefore, I provide the value `stream.cadenceradio.com` here. If you are only planning on streaming internally, on your own system or private network, you can use the internal IP address of your system appended by `:8000`, such as `192.168.0.10:8000`.
-3. `Rate Limiter Timeout` -- The timeout in seconds that prevents a radio listener from a singular IP address from making a song request in the same timeframe. This is meant to help prevent anyone from requesting the same song a hundred times, clogging the request queue. You can set this to `0` if you don't want a rate limiter enabled.
-4. `Radio Service Password` -- A password set that allows your Cadence stream and source services to talk to each other. This can be anything. Your input is hidden as you type.
-5. `Domain Names` -- Advanced Users Only: If you are bringing your own DNS names, you can provide them here and the script will automatically configure an nginx reverse proxy to route traffic hitting the server to the correct service. The first prompt is for a stream domain, which should be the same value in #2 if you set one there. The second prompt is the domain that you expect to host your radio UI. In my case, I provide `stream.cadenceradio.com` for the first and `cadenceradio.com` for the second. If you don't want to use the provided reverse proxy, you can leave this blank. If you have no idea what any of this means, leave this blank.
+## Prompts
+
+### [1/5] Absolute Path to Music
+
+**Description**: The absolute path (the full file path starting with a `/`) of an accessible directory containing audio files such as `.mp3` or `.flac`. The target is not recursively searched, so only files at the base of the target will be added, not those in any subdirectory.
+
+**Examples**: `/music/`, `/home/ken/Music/`
+
+### [2/5] Stream Host Address
+
+**Description**: The Cadence stack launches two publicly accessible servers: an Icecast server which broadcasts audio, and a web server which serves the frontend UI. The value you provide here will be set the name of the Icecast server, then injected back into the frontend to connect it back to Icecast. The value you provide here will depend on the audience you intend to broadcast to.
+
+**Examples**:
+- Using `localhost:8000` will set the frontend to always load a stream from `localhost:8000`. In other words, you cannot use a `localhost` value if you want to have a radio available beyond the machine it is running on.
+- Using a home NAT IP like `192.168.0.11:8000` will set the frontend to always load a stream from `192.168.0.11:8000`. The radio can be accessible from other devices on the same local network.
+- Using a public DNS name like `myradio.mydomain.com` will set the frontend to load from that URL. On my demo site, I use the subdomain `stream.cadenceradio.com` here.
+
+The Cadence frontend will infer the stream URL protocol (`http`, `https`) based on how the site is accessed, so if you connect to the UI over `http`, it will attempt to load the stream over `http`.
+
+### [3/5] Rate Limiter Timeout
+
+**Description**: Cadence has a simple built-in rate limiter which can prevent single IP addresses from making more than one song request in some time-frame. This is provided to help prevent anyone from requesting something a hundred times, clogging the request queue. The value you provide here is an integer which represents the time in seconds a listener must wait after making a request before they can make another one. You can set this to `0` to disable.
+
+**Examples**: `180` (3 minutes), `0` (disable rate limiting)
+
+### [4/5] Service Password
+
+**Description**: This is a password which will allow your Cadence stream and source services to talk to each other. This can be any non-zero length value. Your input is hidden as you type.
+
+**Examples**: (anything, as long as the value is not blank)
+
+### [5/5] Enable Reverse Proxy
+
+**Description**: Cadence ships with an nginx container which automatically sets up a reverse proxy to route external traffic hitting your server to the correct Cadence services. You will first be prompted to disable or enable this feature. If you are not bringing your own domain names (e.g. you are hosting locally or on your local network only) then you should disable this. If you are running a server with your own reverse proxy, you may also want to disable this.
+
+**Examples**: A reverse proxy will be configured if you respond `y` or `Y`. A prompt will ask you to provide a stream domain and a web UI domain that will be set up in the reverse proxy. When I use this option, I provide `stream.cadenceradio.com` for my stream domain and `cadenceradio.com` for my web UI domain. Note the stream domain should be the same as the value you set in `[2/5] Stream Host Address`.
+
+If you answer anything other than `y` or `Y`, setup will skip reverse proxy installation.
 
 ### Post Installation Running
 
