@@ -50,7 +50,7 @@ The Cadence frontend will infer the stream URL protocol (`http`, `https`) based 
 
 **Description**: Cadence ships with an nginx container which automatically sets up a reverse proxy to route external traffic hitting your server to the correct Cadence services. You will first be prompted to disable or enable this feature. If you are not bringing your own domain names (e.g. you are hosting locally or on your local network only) then you should disable this. If you are running a server with your own reverse proxy, you may also want to disable this.
 
-**Examples**: A reverse proxy will be configured if you respond `y` or `Y`. A prompt will ask you to provide a stream domain and a web UI domain that will be set up in the reverse proxy. When I use this option, I provide `stream.cadenceradio.com` for my stream domain and `cadenceradio.com` for my web UI domain. Note the stream domain should be the same as the value you set in `[2/5] Stream Host Address`.
+**Examples**: A reverse proxy will be configured if you respond `y` or `Y`. A prompt will ask you to provide the domain name you intend to host the web UI on. For my demo site, I provide `cadenceradio.com` here.
 
 If you answer anything other than `y` or `Y`, setup will skip reverse proxy installation.
 
